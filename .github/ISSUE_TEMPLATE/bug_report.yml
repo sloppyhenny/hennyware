@@ -1,0 +1,85 @@
+name: Bug report
+description: Report a bug in HennyWare V7
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve HennyWare. Please do not attach anything private. Review your exported report before you share it.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - HennyWare V7
+        - HennyWare V6 or older
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "V7"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Open Start, type winver, and copy the version and build.
+      placeholder: "Windows 11 Home 23H2, build 22631"
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: Were you running as Administrator?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Which check or action?
+      placeholder: "For example: Run All, Stop Run, Export Report, Prefetch History"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the exact message or what you saw in the results panel.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open HennyWareV7.bat
+        2. Click ...
+        3. See ...
+  - type: textarea
+    id: report
+    attributes:
+      label: Exported report or screenshot (optional)
+      description: Reports are in Desktop\HennyWare Reports. Remove private details before sharing.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran HennyWare V7 and tried to reproduce the bug again.
+          required: true
+        - label: I removed private details from any attached report or screenshot.
+          required: true
