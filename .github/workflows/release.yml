@@ -1,0 +1,65 @@
+name: Release HennyWare
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v7"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build package and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          zip -j "HennyWare_${TAG}.zip" HennyWareV7.ps1 HennyWareV7.bat README.md
+          cat > notes.md <<'EOF'
+          ## HennyWare V7
+
+          HennyWare V7 is the biggest update to the PC check tool so far. All 59 checks are kept, and results now open inside the app.
+
+          ### New
+          - **In-app check results:** checks run inside the app and stream into a results panel with the original colours. Separate PowerShell windows no longer open for each check.
+          - **Severity labels:** every check gets one label: HIGH (strong indicator), REVIEW (worth a look), INFO (information only) or OK (nothing flagged). Cards show a coloured dot and the summary bar shows live counts.
+          - **Results panel:** shows the check name, category, time, severity badge, a Re-run button and colour-coded output.
+          - **Better reports:** Run All + Save Report writes an HTML report and a TXT report with a severity summary, a check table, colour-coded details, a list of checks not run and a disclaimer.
+          - **Run controls:** Stop Run, and an option to include slow checks in Run All.
+          - **Export Report** and **Open Latest Report** buttons, plus an activity console and a progress bar.
+
+          ### Kept
+          - All 59 checks across Roblox, Execution, Files, System, Network, Persistence and Accounts.
+          - Read-only design. Nothing is uploaded or downloaded.
+          - Disclaimer before the app starts, and the red-drip splash screen.
+
+          ### Downloads
+          - `HennyWare_V7.zip` - full package (script, launcher and README).
+          - `HennyWareV7.ps1` - the app script.
+          - `HennyWareV7.bat` - double-click launcher.
+
+          ### How to run
+          1. Download `HennyWare_V7.zip` and extract it. Or download `HennyWareV7.ps1` and `HennyWareV7.bat` into the same folder.
+          2. Double-click `HennyWareV7.bat`.
+          3. Read and accept the disclaimer.
+          4. For checks that need admin, right-click `HennyWareV7.bat` and choose "Run as administrator".
+
+          ### Notes
+          - Reports save to `Desktop\HennyWare Reports\`.
+          - Slow checks are skipped by default in Run All.
+          - Made for Windows 10 and Windows 11 with Windows PowerShell 5.1.
+          - Flagged results are leads for manual review, not proof of cheating. Only run checks with the computer owner's permission.
+          EOF
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "HennyWare_${TAG}.zip" HennyWareV7.ps1 HennyWareV7.bat
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "HennyWare V7" --notes-file notes.md "HennyWare_${TAG}.zip" HennyWareV7.ps1 HennyWareV7.bat
+          fi
